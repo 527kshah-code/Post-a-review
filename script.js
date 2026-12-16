@@ -84,7 +84,8 @@ form.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   // Step 5: lock the button so the review only posts once.
-
+    button.disabled = true;
+    message.textContent = "Sending...";
 
   // Step 2: put the form values in an object and send it to Supabase.
 
@@ -92,7 +93,12 @@ form.addEventListener("submit", async function (event) {
     name: document.getElementById("review-name").value,
     menu_item: document.getElementById("review-item").value,
     rating: Number(document.getElementById("review-rating").value),
-    comment: document.getElementById("review-comment").value
+    comment: document.getElementById("review-comment").value,
+    // new
+    review_type: document.getElementById("review-type").value,
+    review_date: document.getElementById("review-date").value,
+    review_recommend: document.querySelector(
+    'input[name="review-recommend"]:checked').value
   };
   console.log(newReview);
 
@@ -118,6 +124,5 @@ else {
 }
 
   // Step 5: unlock the button.
-
-
+  button.disabled = false;
 });
