@@ -53,8 +53,25 @@ async function loadReviews() {
     name.className = "text-muted mb-0";
     name.textContent = "- " + review.name;
 
+    // Show dine-in or takeout
+    const type = document.createElement("span");
+    type.className = "badge bg-info me-2";
+    type.textContent = review.review_type;
+
+    // Show whether they would order again
+    const recommend = document.createElement("span");
+    recommend.className = "badge bg-success";
+    recommend.textContent = "Would order again: " +
+    (review.review_recommend === "yes" ? "Yes" : "No");
+
+    // Put the badges together
+    const details = document.createElement("p");
+    details.appendChild(type);
+    details.appendChild(recommend);
+
     body.appendChild(title);
     body.appendChild(comment);
+    body.appendChild(details);
     body.appendChild(name);
 
     // Only show the owner's reply if there is one.
@@ -122,6 +139,7 @@ else {
   console.log(error);
   message.textContent = "Sorry, your review did not post. Try again.";
 }
+await loadReviews();
 
   // Step 5: unlock the button.
   button.disabled = false;
